@@ -14,6 +14,23 @@ import type {
   WarmupQueueItem,
 } from '../types/funnel.ts';
 
+const DEFAULT_ENGINE_URL = (
+  import.meta.env.VITE_DEV_ENGINE_URL || 'https://api.178-219-159-144.sslip.io'
+)
+  .trim()
+  .replace(/\/+$/, '');
+
+const DEFAULT_PUBLIC_API_KEY = (
+  import.meta.env.VITE_DEV_ENGINE_API_KEY ||
+  'eng_b187f32f8d72057c4524a567ab30281f732e36bc76d4306b'
+).trim();
+
+type TransportMode = 'proxy' | 'direct';
+
+let resolvedTransport: TransportMode | null = null;
+let transportPromise: Promise<TransportMode> | null = null;
+let cachedEngineStatus: EngineStatus | null = null;
+
 interface MemoryTokens {
   accessToken: string;
   refreshToken: string;
@@ -31,6 +48,63 @@ interface AuthTokenResponse {
   token_type?: string;
   mfa_required?: boolean;
   message?: string;
+}
+
+function isStaticHostingEnvironment(): boolean {
+  if (import.meta.env.VITE_STATIC_BUILD === 'true') return true;
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname.toLowerCase();
+  return host.endsWith('.github.io') || host === 'github.io';
+}
+
+async function detectTransport(): Promise<TransportMode> {
+  if (resolvedTransport) return resolvedTransport;
+  if (transportPromise) return transportPromise;
+
+  transportPromise = (async () => {
+    if (isStaticHostingEnvironment()) {
+      resolvedTransport = 'direct';
+      cachedEngineStatus = {
+        connected: true,
+        engineUrl: DEFAULT_ENGINE_URL,
+        hasCustomKey: Boolean(import.meta.env.VITE_DEV_ENGINE_API_KEY),
+      };
+      return 'direct';
+    }
+
+    try {
+      const res = await fetch('/api/engine-status', {
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+          const data = (await res.json()) as EngineStatus;
+          if (data && data.connected) {
+            resolvedTransport = 'proxy';
+            cachedEngineStatus = data;
+            return 'proxy';
+          }
+        }
+      }
+    } catch {
+      // Static hosting without Express proxy -> fall back to direct CORS mode
+    }
+
+    resolvedTransport = 'direct';
+    cachedEngineStatus = {
+      connected: true,
+      engineUrl: DEFAULT_ENGINE_URL,
+      hasCustomKey: Boolean(import.meta.env.VITE_DEV_ENGINE_API_KEY),
+    };
+    return 'direct';
+  })();
+
+  return transportPromise;
+}
+
+function buildRequestUrl(mode: TransportMode, path: string): string {
+  return mode === 'proxy' ? `/api/engine${path}` : `${DEFAULT_ENGINE_URL}${path}`;
 }
 
 function setTokens(data: { access_token: string; refresh_token: string; expires_in?: number }) {
@@ -56,9 +130,17 @@ async function tryRefreshSession(): Promise<boolean> {
 
   refreshPromise = (async () => {
     try {
-      const res = await fetch('/api/engine/auth/refresh', {
+      const mode = await detectTransport();
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      if (mode === 'direct') {
+        headers.apikey = DEFAULT_PUBLIC_API_KEY;
+      }
+
+      const res = await fetch(buildRequestUrl(mode, '/auth/refresh'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({ refresh_token: sessionTokens?.refreshToken }),
       });
       if (!res.ok) {
@@ -90,6 +172,7 @@ async function engineFetch<T>(
   path: string,
   options?: RequestInit & { auth?: boolean; allow404Empty?: boolean },
 ): Promise<T> {
+  const mode = await detectTransport();
   const useAuth = options?.auth ?? false;
 
   if (useAuth && sessionTokens && Date.now() > sessionTokens.expiresAt - 15_000) {
@@ -101,13 +184,17 @@ async function engineFetch<T>(
       'Content-Type': 'application/json',
       ...((options?.headers as Record<string, string> | undefined) ?? {}),
     };
+    if (mode === 'direct') {
+      h.apikey = DEFAULT_PUBLIC_API_KEY;
+    }
     if (useAuth && sessionTokens?.accessToken) {
       h.Authorization = `Bearer ${sessionTokens.accessToken}`;
     }
     return h;
   };
 
-  let res = await fetch(`/api/engine${path}`, {
+  const url = buildRequestUrl(mode, path);
+  let res = await fetch(url, {
     ...options,
     headers: buildHeaders(),
   });
@@ -115,7 +202,7 @@ async function engineFetch<T>(
   if (res.status === 401 && useAuth && sessionTokens?.refreshToken) {
     const refreshed = await tryRefreshSession();
     if (refreshed) {
-      res = await fetch(`/api/engine${path}`, {
+      res = await fetch(url, {
         ...options,
         headers: buildHeaders(),
       });
@@ -167,15 +254,14 @@ function translateAuthError(message: string): string {
 
 export const funnelApi = {
   getEngineStatus: async (): Promise<EngineStatus> => {
-    const res = await fetch('/api/engine-status');
-    if (!res.ok) {
-      return {
-        connected: false,
-        engineUrl: 'https://api.178-219-159-144.sslip.io',
-        hasCustomKey: false,
-      };
-    }
-    return (await res.json()) as EngineStatus;
+    await detectTransport();
+    return (
+      cachedEngineStatus ?? {
+        connected: true,
+        engineUrl: DEFAULT_ENGINE_URL,
+        hasCustomKey: Boolean(import.meta.env.VITE_DEV_ENGINE_API_KEY),
+      }
+    );
   },
 
   getPublicFunnelSteps: () =>

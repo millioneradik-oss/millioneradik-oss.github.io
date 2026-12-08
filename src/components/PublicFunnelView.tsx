@@ -1,5 +1,8 @@
 import { ArrowRight, Calendar, CheckCircle2, Play, ShieldCheck, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import consultLeadershipImg from '../assets/images/course_mlm_leadership_1796132273502.jpg';
+import heroOnboardingImg from '../assets/images/course_mlm_onboarding_1796132272800.jpg';
+import videoRecruitingImg from '../assets/images/course_mlm_recruiting_1796132273015.jpg';
 import { formatDateTime, formatRub, getStepTypeLabel } from '../lib/funnelUtils.ts';
 import {
   ConsultationStatus,
@@ -116,6 +119,7 @@ export function PublicFunnelView({
 
   // Order checkout modal state
   const [checkoutTariff, setCheckoutTariff] = useState<(typeof TARIFFS)[number] | null>(null);
+  const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const [orderName, setOrderName] = useState('');
   const [orderEmail, setOrderEmail] = useState('');
   const [orderPhone, setOrderPhone] = useState('');
@@ -379,6 +383,17 @@ export function PublicFunnelView({
                         {leadSending ? 'Регистрация...' : 'Получить материалы и перейти к разбору'}
                         <ArrowRight className="w-4 h-4" />
                       </button>
+                      <p className="text-[11px] text-slate-500 leading-snug">
+                        Отправляя форму, вы соглашаетесь с{' '}
+                        <button
+                          type="button"
+                          onClick={() => setPrivacyModalOpen(true)}
+                          className="text-blue-700 hover:underline"
+                        >
+                          политикой обработки данных
+                        </button>
+                        .
+                      </p>
                     </>
                   )}
                 </form>
@@ -387,7 +402,7 @@ export function PublicFunnelView({
               <div className="lg:col-span-6">
                 <div className="h-full min-h-[280px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                   <CourseImage
-                    src="/src/assets/images/course_mlm_onboarding_1796132272800.jpg"
+                    src={heroOnboardingImg}
                     alt="Рабочее пространство запуска веб-воронки"
                     titleFallback="Автоворонка"
                     className="w-full h-full object-cover"
@@ -421,7 +436,7 @@ export function PublicFunnelView({
             <div className="lg:col-span-7">
               <div className="aspect-video w-full rounded-xl overflow-hidden bg-slate-900 border border-slate-200 relative flex flex-col justify-between p-6 text-white">
                 <CourseImage
-                  src="/src/assets/images/course_mlm_recruiting_1796132273015.jpg"
+                  src={videoRecruitingImg}
                   alt="Видео-разбор архитектуры воронки"
                   titleFallback="Видео-разбор системы запуска"
                   className={`absolute inset-0 w-full h-full object-cover transition-opacity ${
@@ -502,7 +517,7 @@ export function PublicFunnelView({
               <div className="pt-2">
                 <div className="aspect-video rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                   <CourseImage
-                    src="/src/assets/images/course_mlm_leadership_1796132273502.jpg"
+                    src={consultLeadershipImg}
                     alt="Индивидуальная стратегическая сессия"
                     titleFallback="Консультация с куратором"
                     className="w-full h-full object-cover"
@@ -717,8 +732,12 @@ export function PublicFunnelView({
 
       <footer className="bg-white border-t border-slate-200 py-8">
         <div className="max-w-[1200px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <span className="font-medium text-slate-800">Автоворонка</span>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
+            <span className="font-semibold text-slate-800">Автоворонка</span>
+            <span aria-hidden="true">·</span>
+            <span>Официальный сайт · © {new Date().getFullYear()}</span>
+          </div>
+          <div className="flex items-center gap-6 flex-wrap justify-center">
             <a href="#steps" className="hover:text-slate-900">
               Этапы
             </a>
@@ -728,6 +747,13 @@ export function PublicFunnelView({
             <a href="#pricing" className="hover:text-slate-900">
               Тарифы
             </a>
+            <button
+              type="button"
+              onClick={() => setPrivacyModalOpen(true)}
+              className="hover:text-slate-900"
+            >
+              Политика данных
+            </button>
             <button
               type="button"
               onClick={isAuthenticatedStaff ? onOpenCabinet : onOpenAuthModal}
@@ -871,6 +897,51 @@ export function PublicFunnelView({
                 </div>
               </form>
             )}
+          </div>
+        </div>
+      )}
+      {/* Privacy Policy Modal */}
+      {privacyModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
+          <div className="bg-white border border-slate-200 rounded-xl w-full max-w-lg shadow-xl overflow-hidden">
+            <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+              <h2 className="text-base font-semibold text-slate-900">
+                Политика обработки персональных данных
+              </h2>
+              <button
+                type="button"
+                onClick={() => setPrivacyModalOpen(false)}
+                className="p-1.5 rounded-md text-slate-400 hover:text-slate-700"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-6 space-y-3 text-xs text-slate-600 leading-relaxed">
+              <p>
+                Настоящий сайт «Автоворонка» собирает контактные данные (имя, телефон, адрес
+                электронной почты и имя пользователя Telegram) исключительно для обработки заявок,
+                отправки запрошенных материалов, согласования времени диагностической консультации и
+                оформления заказов.
+              </p>
+              <p>
+                Передача данных выполняется по защищённому HTTPS-соединению. Доступ к заявкам имеют
+                только авторизованные администраторы и назначенные кураторы в соответствии с
+                политиками разграничения доступа.
+              </p>
+              <p>
+                Вы можете в любой момент отозвать согласие на получение прогревающих сообщений и
+                запросить удаление контакта через ответного бота или обращение к куратору.
+              </p>
+              <div className="pt-2 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setPrivacyModalOpen(false)}
+                  className="px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg"
+                >
+                  Понятно
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

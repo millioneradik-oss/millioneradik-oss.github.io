@@ -6,6 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
@@ -24,6 +25,11 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          // Strip internal workspace paste attachments from static publish artifacts.
+          const internalAistudioDir = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(internalAistudioDir)) {
+            fs.rmSync(internalAistudioDir, {recursive: true, force: true});
           }
         },
       },
