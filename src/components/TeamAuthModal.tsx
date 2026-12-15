@@ -140,19 +140,19 @@ export function TeamAuthModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45">
-      <div className="bg-white border border-slate-200 rounded-xl w-full max-w-md shadow-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+      <div className="bg-white text-zinc-950 border border-zinc-200 rounded-xl w-full max-w-md shadow-2xl overflow-hidden">
+        <div className="px-6 py-4 bg-[#0B0E14] text-white border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Lock className="w-4 h-4 text-blue-700" />
-            <h2 className="text-base font-semibold text-slate-900">
+            <Lock className="w-4 h-4 text-amber-400" />
+            <h2 className="text-base font-semibold text-white">
               {pendingUser ? 'Доступ в кабинет команды' : 'Авторизация команды'}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+            className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-white/10"
           >
             <X className="w-4 h-4" />
           </button>
@@ -161,17 +161,17 @@ export function TeamAuthModal({
         <div className="p-6 space-y-5">
           {pendingUser ? (
             <div className="space-y-4">
-              <div className="p-4 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
-                <div className="text-xs text-slate-500">Вы вошли как</div>
-                <div className="text-sm font-semibold text-slate-900">{pendingUser.email}</div>
+              <div className="p-4 bg-zinc-50 border border-zinc-200 rounded-lg space-y-2">
+                <div className="text-xs text-zinc-500">Вы вошли как</div>
+                <div className="text-sm font-semibold text-zinc-950">{pendingUser.email}</div>
                 <div className="flex items-center justify-between gap-2 pt-1">
-                  <code className="text-[11px] font-mono text-slate-600 truncate">
+                  <code className="text-[11px] font-mono text-zinc-600 truncate">
                     ID: {pendingUser.id}
                   </code>
                   <button
                     type="button"
                     onClick={copyUserId}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-800 shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 hover:text-amber-800 shrink-0"
                   >
                     {copiedId ? (
                       <>
@@ -195,12 +195,12 @@ export function TeamAuthModal({
               )}
 
               <form onSubmit={handleClaimFirstAdmin} className="space-y-3">
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-zinc-600 leading-relaxed">
                   Если таблица сотрудников ещё пустая, вы можете сразу активировать первый профиль
                   администратора. Если администратор уже есть, отправьте ему ваш ID выше.
                 </p>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                     Имя и фамилия в команде
                   </label>
                   <input
@@ -209,32 +209,32 @@ export function TeamAuthModal({
                     value={claimName}
                     onChange={(e) => setClaimName(e.target.value)}
                     placeholder="Анна Соколова"
-                    className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg"
+                    className="w-full px-3.5 py-2 text-sm border border-zinc-200 rounded-lg"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-zinc-950 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 rounded-lg transition-colors"
                 >
                   <ShieldCheck className="w-4 h-4" />
                   {submitting ? 'Активация...' : 'Стать первым администратором'}
                 </button>
               </form>
 
-              <div className="pt-3 border-t border-slate-200 flex items-center justify-between gap-3">
+              <div className="pt-3 border-t border-zinc-200 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={handleRefreshRoleCheck}
-                  className="text-xs font-medium text-blue-700 hover:text-blue-800"
+                  className="text-xs font-medium text-amber-700 hover:text-amber-800"
                 >
                   Проверить назначенную роль
                 </button>
                 <button
                   type="button"
                   onClick={() => void onLogout()}
-                  className="text-xs font-medium text-slate-500 hover:text-slate-800"
+                  className="text-xs font-medium text-zinc-500 hover:text-zinc-800"
                 >
                   Сменить аккаунт
                 </button>
@@ -242,7 +242,7 @@ export function TeamAuthModal({
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
+              <div className="grid grid-cols-2 gap-1 p-1 bg-zinc-100 rounded-lg">
                 <button
                   type="button"
                   onClick={() => {
@@ -251,8 +251,8 @@ export function TeamAuthModal({
                   }}
                   className={`py-1.5 text-xs font-medium rounded-md transition-colors ${
                     mode === 'login'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-zinc-950 shadow-xs'
+                      : 'text-zinc-600 hover:text-zinc-950'
                   }`}
                 >
                   Вход
@@ -265,8 +265,8 @@ export function TeamAuthModal({
                   }}
                   className={`py-1.5 text-xs font-medium rounded-md transition-colors ${
                     mode === 'signup'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-zinc-950 shadow-xs'
+                      : 'text-zinc-600 hover:text-zinc-950'
                   }`}
                 >
                   Регистрация
@@ -288,18 +288,18 @@ export function TeamAuthModal({
               {mode === 'login' ? (
                 <form onSubmit={handleLoginSubmit} className="space-y-3.5">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1.5">Email</label>
+                    <label className="block text-xs font-medium text-zinc-700 mb-1.5">Email</label>
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="admin@company.ru"
-                      className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                      className="w-full px-3.5 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                       Пароль
                     </label>
                     <input
@@ -308,13 +308,13 @@ export function TeamAuthModal({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                      className="w-full px-3.5 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg transition-colors"
+                    className="w-full py-2.5 text-sm font-semibold text-zinc-950 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 rounded-lg transition-colors"
                   >
                     {submitting ? 'Выполняется вход...' : 'Войти в кабинет'}
                   </button>
@@ -322,7 +322,7 @@ export function TeamAuthModal({
               ) : (
                 <form onSubmit={handleSignupSubmit} className="space-y-3.5">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                    <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                       Имя и фамилия
                     </label>
                     <input
@@ -331,23 +331,23 @@ export function TeamAuthModal({
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Анна Соколова"
-                      className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg"
+                      className="w-full px-3.5 py-2 text-sm border border-zinc-200 rounded-lg"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1.5">Email</label>
+                    <label className="block text-xs font-medium text-zinc-700 mb-1.5">Email</label>
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="curator@company.ru"
-                      className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg"
+                      className="w-full px-3.5 py-2 text-sm border border-zinc-200 rounded-lg"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                      <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                         Телефон
                       </label>
                       <input
@@ -355,11 +355,11 @@ export function TeamAuthModal({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+7 900 000 00 00"
-                        className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg"
+                        className="w-full px-3.5 py-2 text-sm border border-zinc-200 rounded-lg"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                      <label className="block text-xs font-medium text-zinc-700 mb-1.5">
                         Пароль
                       </label>
                       <input
@@ -369,14 +369,14 @@ export function TeamAuthModal({
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Минимум 6 знаков"
-                        className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg"
+                        className="w-full px-3.5 py-2 text-sm border border-zinc-200 rounded-lg"
                       />
                     </div>
                   </div>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 text-sm font-semibold text-zinc-950 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 rounded-lg transition-colors"
                   >
                     <UserPlus className="w-4 h-4" />
                     {submitting ? 'Создание аккаунта...' : 'Зарегистрироваться'}

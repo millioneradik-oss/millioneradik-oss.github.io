@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { CabinetAcademyView } from './components/CabinetAcademyView.tsx';
 import {
   FunnelStepsView,
   TeamAndIntegrationView,
@@ -38,6 +39,7 @@ const SECTION_TITLES: Record<CabinetSection, string> = {
   orders: 'Заказы и оплаты',
   steps: 'Шаги воронки',
   warmup: 'Прогрев и расписание',
+  academy: 'Академия и скрипты',
   team: 'Команда и бэкенд',
 };
 
@@ -227,10 +229,10 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-8">
+      <div className="min-h-screen bg-[#090B0E] flex items-center justify-center p-8">
         <div className="w-full max-w-4xl space-y-4">
-          <div className="h-10 w-48 bg-slate-200 rounded-lg" />
-          <div className="h-64 bg-white border border-slate-200 rounded-xl" />
+          <div className="h-10 w-48 bg-white/10 rounded-lg" />
+          <div className="h-64 bg-[#12161E] border border-white/10 rounded-xl" />
         </div>
       </div>
     );
@@ -238,17 +240,17 @@ export default function App() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-8 max-w-md w-full text-center space-y-4">
-          <h1 className="text-lg font-semibold text-slate-900">Ошибка подключения</h1>
-          <p className="text-sm text-slate-600">{error}</p>
+      <div className="min-h-screen bg-[#090B0E] flex items-center justify-center p-6">
+        <div className="bg-[#12161E] border border-white/10 rounded-xl p-8 max-w-md w-full text-center space-y-4">
+          <h1 className="text-lg font-semibold text-white">Ошибка подключения</h1>
+          <p className="text-sm text-zinc-400">{error}</p>
           <button
             type="button"
             onClick={() => {
               setLoading(true);
               void loadPublicData();
             }}
-            className="px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg"
+            className="px-4 py-2 text-sm font-semibold text-zinc-950 bg-amber-500 hover:bg-amber-400 rounded-lg"
           >
             Повторить
           </button>
@@ -294,7 +296,7 @@ export default function App() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex text-slate-900">
+    <div className="min-h-screen bg-[#F7F8FA] flex text-zinc-950">
       <CabinetSidebar
         currentMember={currentMember}
         userEmail={authUser?.email ?? currentMember.email}
@@ -319,7 +321,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setViewMode('funnel')}
-              className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#0E1117] hover:bg-zinc-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               Открыть воронку
             </button>
@@ -371,6 +373,14 @@ export default function App() {
               onCreateWarmup={handleCreateWarmup}
               onToggleWarmupActive={handleToggleWarmupActive}
               onRunWorker={handleRunWorker}
+            />
+          )}
+
+          {activeSection === 'academy' && (
+            <CabinetAcademyView
+              state={mergedCabinetState}
+              currentMember={currentMember}
+              onOpenWarmup={() => setActiveSection('warmup')}
             />
           )}
 

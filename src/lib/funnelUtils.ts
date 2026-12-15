@@ -32,12 +32,12 @@ export function getLeadStatusTone(status: LeadStatus): string {
       return 'text-emerald-700';
     case LeadStatus.ConsultationBooked:
     case LeadStatus.Qualified:
-      return 'text-blue-700';
+      return 'text-zinc-900';
     case LeadStatus.New:
     case LeadStatus.InProgress:
       return 'text-amber-700';
     case LeadStatus.Lost:
-      return 'text-slate-500';
+      return 'text-zinc-400';
   }
 }
 

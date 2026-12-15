@@ -9,12 +9,12 @@ interface TopBarProps {
 
 export function TopBar({ breadcrumbs, onOpenMobileMenu, primaryAction }: TopBarProps) {
   return (
-    <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8 sticky top-0 z-30">
+    <header className="h-16 bg-white border-b border-zinc-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8 sticky top-0 z-30">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileMenu}
-          className="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+          className="lg:hidden p-2 -ml-2 rounded-lg text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100"
           aria-label="Открыть навигацию"
         >
           <Menu className="w-5 h-5" />
@@ -25,13 +25,13 @@ export function TopBar({ breadcrumbs, onOpenMobileMenu, primaryAction }: TopBarP
             return (
               <span key={`${crumb}-${idx}`} className="flex items-center gap-2 min-w-0">
                 {idx > 0 && (
-                  <span className="text-slate-300 shrink-0" aria-hidden="true">
+                  <span className="text-zinc-300 shrink-0" aria-hidden="true">
                     /
                   </span>
                 )}
                 <span
                   className={`truncate ${
-                    isLast ? 'font-semibold text-slate-900' : 'text-slate-500 hidden sm:inline'
+                    isLast ? 'font-semibold text-zinc-950' : 'text-zinc-500 hidden sm:inline'
                   }`}
                 >
                   {crumb}

@@ -82,7 +82,7 @@ export function FunnelStepsView({
               setStepOrder(state.funnel_steps.length + 1);
               setModalOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-zinc-950 bg-amber-500 hover:bg-amber-400 rounded-lg whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             Добавить шаг
@@ -225,7 +225,7 @@ export function FunnelStepsView({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg"
+                  className="px-4 py-2 text-sm font-semibold text-zinc-950 bg-amber-500 hover:bg-amber-400 rounded-lg"
                 >
                   Создать
                 </button>
@@ -331,7 +331,7 @@ export function WarmupAutomationView({
             type="button"
             disabled={runningWorker}
             onClick={handleRunWorker}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-zinc-950 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 rounded-lg whitespace-nowrap"
           >
             <Play className="w-3.5 h-3.5" />
             {runningWorker ? 'Отправка...' : 'Запустить воркер сейчас'}
@@ -577,7 +577,7 @@ export function WarmupAutomationView({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg"
+                  className="px-4 py-2 text-sm font-semibold text-zinc-950 bg-amber-500 hover:bg-amber-400 rounded-lg"
                 >
                   Сохранить
                 </button>
@@ -655,7 +655,7 @@ export function TeamAndIntegrationView({
             setError('');
             setModalOpen(true);
           }}
-          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-lg whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-zinc-950 bg-amber-500 hover:bg-amber-400 rounded-lg whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           Назначить сотрудника
@@ -704,7 +704,7 @@ export function TeamAndIntegrationView({
                           is_active: m.is_active,
                         })
                       }
-                      className="text-xs font-medium text-blue-700 hover:text-blue-800"
+                      className="text-xs font-medium text-amber-700 hover:text-amber-800"
                     >
                       Сделать {m.role === StaffRole.Admin ? 'куратором' : 'админом'}
                     </button>
@@ -834,7 +834,7 @@ export function TeamAndIntegrationView({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-60 rounded-lg"
+                  className="px-4 py-2 text-sm font-semibold text-zinc-950 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 rounded-lg"
                 >
                   {saving ? 'Сохранение...' : 'Сохранить'}
                 </button>

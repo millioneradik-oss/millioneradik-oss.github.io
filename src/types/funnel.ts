@@ -214,5 +214,6 @@ export type CabinetSection =
   | 'orders'
   | 'steps'
   | 'warmup'
+  | 'academy'
   | 'team';
 
